@@ -67,7 +67,7 @@ async function loadLang(code) {
   document.documentElement.lang = code;
   if (code === 'en') return;
   try {
-    const j = await (await fetch('i18n/' + code + '.json')).json();
+    const j = await getJson(['i18n/' + code + '.json', code + '.json']);
     I18N.strings = j.strings || {};
     I18N.pats = (j.patterns || []).map(p => ({ t: p.t, re: new RegExp('^' + p.en.split(/\{\d+\}/).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$', 's') }));
   } catch (e) { I18N.lang = 'en'; }
@@ -76,10 +76,16 @@ const LOC = { en: 'en-US', es: 'es', zh: 'zh-CN', hi: 'hi-IN', fr: 'fr' };
 const fmtDate = (ms, o = { year: 'numeric', month: 'long', day: 'numeric' }) => new Date(ms).toLocaleDateString(LOC[I18N.lang] || 'en-US', o);
 
 // ------------------------------------------------------------ data
+// Data files can sit in their folders (data/, i18n/) or loose next to index.html: both work.
+async function getJson(paths) {
+  let last;
+  for (const p of paths) { try { const r = await fetch(p); if (r.ok) return await r.json(); last = new Error(p + ': ' + r.status); } catch (e) { last = e; } }
+  throw last;
+}
 const D = {};
 async function loadData() {
   const names = ['survey', 'foods', 'gutbrain', 'swaps', 'additives', 'sources', 'terms', 'cohort_scores'];
-  const got = await Promise.all(names.map(n => fetch('data/' + n + '.json').then(r => r.json())));
+  const got = await Promise.all(names.map(n => getJson(['data/' + n + '.json', n + '.json'])));
   names.forEach((n, i) => D[n] = got[i]);
 }
 
