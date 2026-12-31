@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The GutFeeling</title>
+<meta name="claude:search" content="The GutFeeling is a gut health web app: take a 25-item gut health survey for a 0 to 89 score, check foods by typing, photo, label or barcode, and see how meals reach the brain with cited research. Clean black and white design with a green accent, light and dark modes and accent themes. Also has a weekly food log, caffeine tracker, student mode and a printable report, in five languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mut:#6b6b6b;--line:#e8e8e8;--soft:#f4f4f4;--hero-ink:#fff;--good:#12a150;--ok:#b7791f;--bad:#d92d20;--bg:#FFFFFF;--ink:#0A0A0A;--hero:#0A0A0A;--card:#fff;--acc:#12B35A;--acc-t:#0B8A43;--acc-soft:#E7F8EE;--acc-ink:#FFFFFF}
+:root[data-flavor=blueberry]{--bg:#FFFFFF;--ink:#0B1630;--hero:#0B1630;--card:#fff;--acc:#2F6BFF;--acc-t:#2456D6;--acc-soft:#E8EFFF;--acc-ink:#FFFFFF}
+:root[data-flavor=beet]{--bg:#FFFFFF;--ink:#1A0B14;--hero:#1A0B14;--card:#fff;--acc:#E8247A;--acc-t:#C21A64;--acc-soft:#FCE8F1;--acc-ink:#FFFFFF}
+:root[data-flavor=turmeric]{--bg:#FFFFFF;--ink:#111111;--hero:#111111;--card:#fff;--acc:#FFC21A;--acc-t:#946A00;--acc-soft:#FFF6D9;--acc-ink:#111111}
+:root[data-flavor=keylime]{--bg:#FFFFFF;--ink:#1C1C1C;--hero:#1C1C1C;--card:#fff;--acc:#B8F03A;--acc-t:#4F7A00;--acc-soft:#F1FBDC;--acc-ink:#0A0A0A}
+:root[data-theme=dark]{color-scheme:dark;--mut:#9b9b9b;--line:#262626;--soft:color-mix(in srgb,var(--card) 70%,#fff 6%);--hero-ink:#fff;--good:#3ddc84;--ok:#e8b84a;--bad:#ff7b72;--bg:#0A0A0A;--ink:#f2f2f2;--hero:#171717;--card:#171717;--acc:#3DDC84;--acc-t:#3DDC84;--acc-soft:#0F2A1A;--acc-ink:#03140A}
+:root[data-theme=dark][data-flavor=blueberry]{--bg:#070D1C;--ink:#f2f2f2;--hero:#111A31;--card:#111A31;--acc:#6E9BFF;--acc-t:#6E9BFF;--acc-soft:#14224A;--acc-ink:#04102A}
+:root[data-theme=dark][data-flavor=beet]{--bg:#12070D;--ink:#f2f2f2;--hero:#22101A;--card:#22101A;--acc:#FF4D97;--acc-t:#FF4D97;--acc-soft:#3A1027;--acc-ink:#2A0413}
+:root[data-theme=dark][data-flavor=turmeric]{--bg:#0D0D0D;--ink:#f2f2f2;--hero:#1A1A1A;--card:#1A1A1A;--acc:#FFD23F;--acc-t:#FFD23F;--acc-soft:#2E2508;--acc-ink:#1A1200}
+:root[data-theme=dark][data-flavor=keylime]{--bg:#0A0A0A;--ink:#f2f2f2;--hero:#1C1C1C;--card:#1C1C1C;--acc:#C6FF3D;--acc-t:#C6FF3D;--acc-soft:#24300B;--acc-ink:#0A0A0A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--mut:#9b9b9b;--line:#262626;--soft:color-mix(in srgb,var(--card) 70%,#fff 6%);--hero-ink:#fff;--good:#3ddc84;--ok:#e8b84a;--bad:#ff7b72;--bg:#0A0A0A;--ink:#f2f2f2;--hero:#171717;--card:#171717;--acc:#3DDC84;--acc-t:#3DDC84;--acc-soft:#0F2A1A;--acc-ink:#03140A}:root:not([data-theme=light])[data-flavor=blueberry]{--bg:#070D1C;--ink:#f2f2f2;--hero:#111A31;--card:#111A31;--acc:#6E9BFF;--acc-t:#6E9BFF;--acc-soft:#14224A;--acc-ink:#04102A}:root:not([data-theme=light])[data-flavor=beet]{--bg:#12070D;--ink:#f2f2f2;--hero:#22101A;--card:#22101A;--acc:#FF4D97;--acc-t:#FF4D97;--acc-soft:#3A1027;--acc-ink:#2A0413}:root:not([data-theme=light])[data-flavor=turmeric]{--bg:#0D0D0D;--ink:#f2f2f2;--hero:#1A1A1A;--card:#1A1A1A;--acc:#FFD23F;--acc-t:#FFD23F;--acc-soft:#2E2508;--acc-ink:#1A1200}:root:not([data-theme=light])[data-flavor=keylime]{--bg:#0A0A0A;--ink:#f2f2f2;--hero:#1C1C1C;--card:#1C1C1C;--acc:#C6FF3D;--acc-t:#C6FF3D;--acc-soft:#24300B;--acc-ink:#0A0A0A}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(16px,4vw);min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+.back{border:0;background:var(--soft);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.on{background:var(--acc);color:var(--acc-ink)}
+.tabs{display:none}
+@media(max-width:860px){.nav{display:none}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom))}.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:500;color:var(--mut);min-height:50px;justify-content:center;text-align:center;line-height:1.15}.tabs a.on{color:var(--ink)}.tabs a.on .ti{background:var(--acc);color:var(--acc-ink)}.ti{width:46px;height:28px;border-radius:14px;display:grid;place-items:center}body.has-tabs main{padding-bottom:96px}}
+main{max-width:720px;margin:0 auto;padding:24px max(16px,4vw) 64px}
+main.wide{max-width:1100px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<header class="top"><div class="top-in" id="topbar"><span class="brand"><span class="mark"></span>The GutFeeling</span></div></header>
+
+<style>
+.ttl{margin:4px 0 20px}.ttl h1{font-size:clamp(30px,6vw,44px)}.ttl p{margin:8px 0 0;color:var(--mut);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}
+.hero{background:var(--hero);color:var(--hero-ink);border:1px solid var(--hero);border-radius:24px;padding:22px;margin:0 0 14px;position:relative;overflow:hidden}
+.hero .mut{color:#a6a6a6}
+.hero h2{font-size:clamp(22px,4.5vw,28px)}
+.over{font-size:13px;font-weight:600;color:var(--mut);margin:26px 4px 10px}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.h{display:flex;align-items:center;gap:10px;font:700 18px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+.h svg{color:var(--acc-t)}
+p{margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 160px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:14px;border:1px solid transparent;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{background:var(--soft)}
+.tabs[hidden]{display:none!important}
+.hero .lnk{color:#fff}
+.hero .lnk svg,.hero .h svg{color:var(--acc)}
+.hero .p-acc{color:var(--acc)}
+:root[data-theme=dark] .hero{border-color:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{border-color:var(--line)}}
+.hero .btn{background:var(--acc);color:var(--acc-ink)}.hero .btn.sec{background:transparent;color:#fff;border-color:#3a3a3a}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.full{width:100%;margin-top:10px}
+.lnk{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;border:0;background:none;padding:8px 0;cursor:pointer;text-align:left}
+.lnk svg{width:16px;height:16px;color:var(--acc-t)}
+.lnk:hover{text-decoration:underline}
+.menu{padding:4px 18px}
+.mi{display:flex;align-items:center;gap:14px;padding:14px 0;text-decoration:none;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.mi:last-child{border-bottom:0}
+.mi .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.mi:hover .ic{background:var(--acc-soft);color:var(--acc-t)}
+.mi b{display:block;font-weight:600}.mi span.mut{display:block;font-size:14px;line-height:1.35}
+.mi .go{margin-left:auto;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:14px;font-weight:600;background:var(--soft)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.p-good{color:var(--good)}.p-ok{color:var(--ok)}.p-bad{color:var(--bad)}.p-mut{color:var(--mut)}.p-acc{color:var(--acc-t)}
+.badge{display:inline-block;padding:3px 10px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid currentColor;margin:4px 0}
+.bul{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:15px}
+.bul svg{width:18px;height:18px;margin-top:2px}
+.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:8px;background:var(--acc)}
+.hero .bar{background:#2a2a2a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;font-weight:500;text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.fld{display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-size:16px}
+.fld:focus{border-color:var(--ink);outline:none;background:var(--card)}
+label.lb{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.err{color:var(--bad);font-weight:600;font-size:15px;margin:10px 0 0}
+hr.d{border:0;border-top:1px solid var(--line);margin:12px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.kv:last-child{border-bottom:0}.kv b{text-align:right}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 4px;letter-spacing:.02em}
+</style>
+<main id="main"><div class="card"><p class="mut">Asking your gut bacteria for their opinion…</p></div></main>
+
+<style>
+.ring{display:grid;place-items:center;position:relative;flex:none}
+.ring b{position:absolute;font:800 34px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em}
+.ring svg{transform:rotate(-90deg)}
+.score{display:flex;align-items:center;gap:18px}
+.score .big{font:700 20px "Inter Tight",Inter,sans-serif;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--soft);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 28px "Inter Tight",Inter,sans-serif}
+.cmp{cursor:pointer}
+.cmp .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:7px}
+.step{opacity:.5;transition:opacity .3s}.step.now{opacity:1;border-color:var(--ink)}
+.path text{font:600 15px Inter,sans-serif;fill:currentColor}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(520px,100%);max-height:88vh;overflow:auto;border:1px solid var(--line)}
+.modal h2{font-size:24px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;max-width:90vw;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.breath{width:180px;height:180px;margin:10px auto;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:700 20px "Inter Tight",Inter,sans-serif;transition:transform .1s linear}
+.thumb{width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin:4px 0 10px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.swb{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px 8px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.swb i{width:30px;height:30px;border-radius:9px;display:block;background:#0a0a0a;box-shadow:inset 0 0 0 9px #0a0a0a}
+.swb.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;border-radius:12px;overflow-x:auto}
+.foot{color:var(--mut);font-size:13px;margin:22px 4px 0}
+</style>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<script src="app.js"></script>
+</body>
+</html>
