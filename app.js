@@ -35,7 +35,7 @@ const IC = {
   arrow:'M5 12h14M13 6l6 6-6 6', download:'M12 4v11M7 10l5 5 5-5M5 20h14', dot:'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2', out:'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'
 };
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n] || IC.dot}"/></svg>`;
-const MARK = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5c-3 1-3 6 1 6.5S16 12 16 15.5 11 19.5 8.5 18" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="6" r="2.6" fill="var(--bg)"/></svg>`;
+const MARK = `<svg viewBox="192 170 640 640" width="28" height="28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 -40)" stroke="#fff" stroke-width="50"><path d="M512 270 C470 240 410 250 400 295 C360 300 345 350 372 378 C350 410 375 455 420 452 C440 478 490 478 512 455 C534 478 584 478 604 452 C649 455 674 410 652 378 C679 350 664 300 624 295 C614 250 554 240 512 270 Z"/><path d="M512 280 V450 M455 302 C478 322 472 346 444 356 M420 398 C446 392 470 406 470 432 M569 302 C546 322 552 346 580 356 M604 398 C578 392 554 406 554 432"/></g><path d="M512 432 V560" stroke="var(--acc)" stroke-width="50"/><path d="M512 560 H604 A35 35 0 0 1 604 630 H420 A35 35 0 0 0 420 700 H604 A35 35 0 0 1 604 770 H500" stroke="#fff" stroke-width="50"/></svg>`;
 
 // ------------------------------------------------------------ languages (same files and rules as L.java)
 const LANGS = [['en', 'English'], ['es', 'Español'], ['zh', '中文'], ['hi', 'हिन्दी'], ['fr', 'Français']];
@@ -457,7 +457,7 @@ ACT.go = el => go(el.dataset.to);
 
 // ------------------------------------------------------------ language picker (first launch)
 V.language = main => {
-  main.innerHTML = `<div class="hero" style="padding:28px"><span class="mark" style="width:48px;height:48px;border-radius:14px;background:#fff">${MARK.replace('var(--bg)', '#0a0a0a')}</span><h2 style="margin-top:16px;font-size:34px">The GutFeeling</h2><p class="mut" style="margin-top:8px">Choose your language · Elige tu idioma · 选择语言 · अपनी भाषा चुनें · Choisissez votre langue</p></div>
+  main.innerHTML = `<div class="hero" style="padding:28px"><span class="mark big" style="width:56px;height:56px;border-radius:16px">${MARK.replace(/width="28" height="28"/, 'width="44" height="44"')}</span><h2 style="margin-top:16px;font-size:34px">The GutFeeling</h2><p class="mut" style="margin-top:8px">Choose your language · Elige tu idioma · 选择语言 · अपनी भाषा चुनें · Choisissez votre langue</p></div>
   <div class="card menu">${LANGS.map(([c, n]) => `<button class="mi" data-act="pickLang" data-c="${c}"><span class="ic">${ic('globe')}</span><span><b>${n}</b></span><span class="go">${ic('chev')}</span></button>`).join('')}</div>
   <p class="foot">You can change this later in Settings.</p>`;
 };
@@ -469,7 +469,7 @@ V.login = main => {
   let creating = Acc.list().length === 0;
   const names = Acc.list().map(a => a.name);
   const draw = () => {
-    main.innerHTML = `<div class="hero" style="padding:26px"><span class="mark" style="width:44px;height:44px;border-radius:13px;background:#fff">${MARK.replace('var(--bg)', '#0a0a0a')}</span>
+    main.innerHTML = `<div class="hero" style="padding:26px"><span class="mark big" style="width:52px;height:52px;border-radius:15px">${MARK.replace(/width="28" height="28"/, 'width="40" height="40"')}</span>
     <h2 style="margin-top:14px;font-size:clamp(30px,7vw,40px)">${T(creating ? 'Create your account' : 'Welcome back')}</h2><p class="mut" style="margin:8px 0 0">${creating ? T('Your survey, scores and food log will be saved under your name.') : T('Sign in to see your gut health data.') + ' ' + T('Your gut missed you.')}</p></div>
     <form class="card" id="lf" novalidate>
       <label class="lb" for="ln">${T('Name')}</label><input class="fld" id="ln" autocomplete="username" autocapitalize="words">
