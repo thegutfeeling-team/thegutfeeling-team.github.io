@@ -29,6 +29,15 @@
 
 <img src="https://raw.githubusercontent.com/thegutfeeling-team/.github/main/profile/divider.svg" width="100%" alt="">
 
+## Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/thegutfeeling-team/.github/main/profile/web-showcase-1.png" width="100%" alt="The GutFeeling website on a laptop showing Home with the gut health score in light mode, and on an iPad showing the food-to-brain animation in dark mode.">
+  <img src="https://raw.githubusercontent.com/thegutfeeling-team/.github/main/profile/web-showcase-2.png" width="100%" alt="The GutFeeling website on a laptop checking salmon, brown rice and broccoli, and on an iPad showing My gut this week.">
+</p>
+
+<img src="https://raw.githubusercontent.com/thegutfeeling-team/.github/main/profile/divider.svg" width="100%" alt="">
+
 ## Same brain as the app
 
 The website uses **the exact same data files** as the Android app: the survey, foods, gut-brain research, additives, swaps, sources and translations. It also uses the same scoring rules, so a person gets the same score and food verdicts on either one.
