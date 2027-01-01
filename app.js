@@ -16,6 +16,7 @@ const LS = {
   keys(prefix) { const out = Object.keys(mem).filter(k => k.startsWith(prefix)); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(prefix) && !out.includes(k)) out.push(k); } } catch (e) {} return out; }
 };
 const ON_CLAUDE = !!window.claude;
+const APK_URL = 'https://github.com/thegutfeeling-team/thegutfeeling-app/releases/latest';
 const RESEARCH_URL = 'https://script.google.com/macros/s/AKfycbz0kqyHDsrcC3KfOHnAvDVWhIDnYcYx7W8W4Jc6LGGPv87_79078KRqw7TVX4JvobQJ/exec';
 
 // ------------------------------------------------------------ icons
@@ -459,7 +460,8 @@ ACT.go = el => go(el.dataset.to);
 V.language = main => {
   main.innerHTML = `<div class="hero" style="padding:28px"><span class="mark big" style="width:56px;height:56px;border-radius:16px">${MARK.replace(/width="28" height="28"/, 'width="44" height="44"')}</span><h2 style="margin-top:16px;font-size:34px">The GutFeeling</h2><p class="mut" style="margin-top:8px">Choose your language · Elige tu idioma · 选择语言 · अपनी भाषा चुनें · Choisissez votre langue</p></div>
   <div class="card menu">${LANGS.map(([c, n]) => `<button class="mi" data-act="pickLang" data-c="${c}"><span class="ic">${ic('globe')}</span><span><b>${n}</b></span><span class="go">${ic('chev')}</span></button>`).join('')}</div>
-  <p class="foot">You can change this later in Settings.</p>`;
+  <p class="foot">You can change this later in Settings.</p>
+  <a class="btn sec full" href="${APK_URL}" target="_blank" rel="noopener">${ic('download')}Get the Android app</a>`;
 };
 ACT.pickLang = async el => { LS.set('gf.lang', el.dataset.c); await loadLang(el.dataset.c); Acc.current() ? routeIntoApp() : go('login'); };
 
@@ -481,6 +483,7 @@ V.login = main => {
     </form>
     <button class="lnk" data-act="flip">${T(creating ? 'I already have an account' : 'Create a new account')}${ic('chev')}</button>
     ${names.length ? over('Accounts on this phone') + `<div class="card menu">${names.map(n => `<button class="mi" data-act="pickAcc" data-n="${esc(n)}"><span class="ic">${ic('user')}</span><span><b>${esc(n)}</b></span><span class="go">${ic('chev')}</span></button>`).join('')}</div>` : ''}
+    <a class="btn sec full" href="${APK_URL}" target="_blank" rel="noopener">${ic('download')}${T('Get the Android app')}</a>
     <p class="foot">${T('Your account and data are saved only on this phone. Your birthday is used only to turn on Under-18 mode, which keeps your data private.')} ${T('On the website, "this phone" means this web browser.')}</p>`;
     $('#lf').onsubmit = async e => {
       e.preventDefault();
@@ -631,6 +634,7 @@ V.home = main => {
   main.innerHTML = title(greet, fmtDate(Date.now(), { weekday: 'long', month: 'long', day: 'numeric' })) +
     (teen ? `<button class="pill p-acc" data-act="u18" style="border:0;cursor:pointer;margin:-8px 0 14px">${ic('lock')}${T('Under-18 mode')}</button>` : '') + sc +
     `<div class="card" style="background:var(--acc-soft);border-color:transparent">${head('camera', 'Log a meal')}<p class="sm">${T('Snap a photo of your plate and the app identifies the food, explains how it affects your gut and brain, and adds it to your log.')}</p><div class="row"><a class="btn" href="#food-photo">${T('Take a photo')}</a><a class="btn sec" href="#food" style="background:var(--card)">${T('Type it instead')}</a></div></div>` +
+    `<a class="card" href="${APK_URL}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none"><span class="mark" style="width:44px;height:44px;border-radius:13px">${MARK}</span><span style="flex:1"><b>${T('Get the Android app')}</b><br><span class="mut sm">${T('Free download. Same features, right on your phone.')}</span></span>${ic('download')}</a>` +
     over('Explore') + `<div class="card menu">` +
     (teen ? mi('book', 'Student Mode', 'School lunches, exam week, stress and your gut', '#student') : '') +
     mi('brain', 'Gut-Brain', "What's in your meals and how it reaches your brain", '#brain') +
@@ -1046,7 +1050,7 @@ V.account = main => {
     over('Theme') + `<div class="card"><p style="font-weight:700;margin:0">${T('Pick a flavor.')}</p><div class="sw">${THEMES.map(([id, n, base, la, da]) => `<button class="swb ${a === id ? 'on' : ''}" data-act="accent" data-a="${id}" aria-pressed="${a === id}"><i style="background:${dk ? da : la};box-shadow:inset 0 0 0 8px ${base}"></i>${T(n)}</button>`).join('')}</div><div class="lbl" style="margin-top:16px">${T('Appearance')}</div><div class="chips">${MODES.map(([id, n]) => `<button class="chip ${m === id ? 'on' : ''}" data-act="mode" data-m="${id}">${T(n)}</button>`).join('')}</div></div>` +
     over('Language') + `<div class="card"><select class="fld" id="langSel" aria-label="${T('Language')}">${LANGS.map(([c, n]) => `<option value="${c}" ${I18N.lang === c ? 'selected' : ''}>${n}</option>`).join('')}</select>${I18N.lang !== 'en' ? `<p class="mut xs" style="margin-top:8px">${T('Some research details are still in English, and translations may not be perfect. If something reads wrong, please tell us.')}</p>` : ''}</div>` +
     over('Research sharing') + `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>${T('Anonymous sharing')}</b>${pill('Not available', 'p-mut')}</div><p class="mut sm" style="margin-top:8px">${T(underage() ? 'Under-18 mode is on, so your data always stays on this phone and is never shared. Everything else in the app works the same.' : 'Anonymous research sharing is only in the Android app. Nothing on this website is sent anywhere.')}</p></div>` +
-    over('About') + `<div class="card"><p class="sm">${T('The GutFeeling was built for the Conrad Challenge. It uses the Gut Dysbiosis Screening Tool and published research to help you understand your gut and brain. It is for learning, not a medical diagnosis.')}</p><a class="lnk" href="#sources">${T('See all sources')}${ic('chev')}</a><br><a class="lnk" href="#terms">${T('Terms of Use')}${ic('chev')}</a><br><a class="lnk" href="#privacy">${T('Privacy Policy')}${ic('chev')}</a></div>`;
+    over('About') + `<div class="card"><p class="sm">${T('The GutFeeling was built for the Conrad Challenge. It uses the Gut Dysbiosis Screening Tool and published research to help you understand your gut and brain. It is for learning, not a medical diagnosis.')}</p><a class="lnk" href="${APK_URL}" target="_blank" rel="noopener">${T('Get the Android app')}${ic('ext')}</a><br><a class="lnk" href="#sources">${T('See all sources')}${ic('chev')}</a><br><a class="lnk" href="#terms">${T('Terms of Use')}${ic('chev')}</a><br><a class="lnk" href="#privacy">${T('Privacy Policy')}${ic('chev')}</a></div>`;
   $('#langSel').onchange = async e => { LS.set('gf.lang', e.target.value); await loadLang(e.target.value); render(); };
 };
 ACT.accent = el => { LS.set('gf.flavor', el.dataset.a); applyTheme(); render(); };
